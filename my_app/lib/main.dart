@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:my_app/screens/home_page.dart';
+import 'package:my_app/config/app_routes.dart';
+import 'package:my_app/widgets/search_button.dart';
+import 'package:my_app/screens/chat_page.dart';
+import 'package:my_app/widgets/app_drawer.dart';
+import 'package:my_app/widgets/bottom_nav.dart';
 
 // The main function is the entry point of the application
 void main() {
@@ -15,7 +19,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: appTitle,
-      home: MyHomePage(title: appTitle),
+      initialRoute: '/',
+      routes: AppRoutes.routes,
+      // home: MyHomePage(title: appTitle),
     );
   }
 }
@@ -29,13 +35,29 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      key: _scaffoldKey,
+      drawer: const AppDrawer(),
       appBar: AppBar(
         title: Text(widget.title),
         // widgets[]
         actions: <Widget>[
+          SearchButton(
+            items: [
+              "Apple",
+              "Banana",
+              "Mango",
+              "Pear",
+              "Watermelons",
+              "Blueberries",
+              "Pineapples",
+              "Strawberries",
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.comment),
             tooltip: 'Comment Icon',
@@ -56,80 +78,18 @@ class _MyHomePageState extends State<MyHomePage> {
             return IconButton(
               icon: const Icon(Icons.menu),
               tooltip: 'Menu Icon',
+              // onPressed: () {
+              //   Scaffold.of(context).openDrawer();
+              // },
               onPressed: () {
-                Scaffold.of(context).openDrawer();
+                _scaffoldKey.currentState!.openDrawer(); // 🔥 mở drawer
               },
             );
           },
         ),
-        systemOverlayStyle: SystemUiOverlayStyle.light,
+        systemOverlayStyle: SystemUiOverlayStyle.dark,
       ),
-      body: HungHomePage(),
-      drawer: Drawer(
-        child: ListView(
-          padding: const EdgeInsets.all(0),
-          children: <Widget>[
-            DrawerHeader(
-              decoration: BoxDecoration(color: Colors.green),
-              child: UserAccountsDrawerHeader(
-                decoration: BoxDecoration(color: Colors.green),
-                accountName: Text("Khac Hung", style: TextStyle(fontSize: 18)),
-                accountEmail: Text("hunglk.tlu@gmail.com"),
-                currentAccountPictureSize: Size.square(50),
-                currentAccountPicture: CircleAvatar(
-                  backgroundColor: Color.fromARGB(255, 165, 255, 137),
-                  child: Text(
-                    "H",
-                    style: TextStyle(fontSize: 30.0, color: Colors.blue),
-                  ),
-                ),
-              ),
-            ),
-            ListTile(
-              leading: const Icon(Icons.person),
-              title: Text('Item 1'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.book),
-              title: const Text(' My Course '),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.workspace_premium),
-              title: const Text(' Go Premium '),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.video_label),
-              title: const Text(' Saved Videos '),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.edit),
-              title: const Text(' Edit Profile '),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.logout),
-              title: const Text('LogOut'),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        ),
-      ),
+      body: const BottomNav(),
     );
   }
 }
