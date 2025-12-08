@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_app/widgets/post_widget.dart';
 
 class FeedList extends StatelessWidget {
-  const FeedList();
+  const FeedList({super.key});
 
   @override
   Widget build(BuildContext context) {

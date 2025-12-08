@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_app/screens/post_create_page.dart';
 
 class StatusComposer extends StatelessWidget {
   const StatusComposer({super.key});
@@ -20,18 +21,28 @@ class StatusComposer extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF0F2F5),
-                    borderRadius: BorderRadius.circular(25),
-                  ),
-                  child: const Text(
-                    "Bạn đang nghĩ gì?",
-                    style: TextStyle(color: Colors.black54),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const PostCreateScreen(),
+                      ), // màn hình tạo bài viết
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF0F2F5),
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                    child: const Text(
+                      "Bạn đang nghĩ gì?",
+                      style: TextStyle(color: Colors.black54),
+                    ),
                   ),
                 ),
               ),
