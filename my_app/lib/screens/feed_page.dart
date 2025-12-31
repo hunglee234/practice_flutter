@@ -8,15 +8,17 @@ class FeedPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.zero,
-      children: const [
-        StatusComposer(),
-        Divider(height: 10, thickness: 8, color: Color(0xFFF0F2F5)),
-        StorySection(),
-        Divider(height: 10, thickness: 8, color: Color(0xFFF0F2F5)),
-        FeedList(),
-      ],
+    return Scaffold(
+      body: ListView(
+        padding: EdgeInsets.zero,
+        children: const [
+          StatusComposer(),
+          Divider(height: 10, thickness: 8, color: Color(0xFFF0F2F5)),
+          StorySection(),
+          Divider(height: 10, thickness: 8, color: Color(0xFFF0F2F5)),
+          FeedList(),
+        ],
+      ),
     );
   }
 }
