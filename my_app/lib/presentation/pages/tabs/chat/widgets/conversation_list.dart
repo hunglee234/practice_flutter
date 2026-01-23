@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'conversation_tile.dart';
+import '../conversation/chat_detail_page.dart';
 
 class ConversationList extends StatelessWidget {
   const ConversationList({super.key});
@@ -14,10 +15,10 @@ class ConversationList extends StatelessWidget {
           lastMessage: "Tin nhắn gần nhất...",
           unreadCount: index % 3 == 0 ? 2 : 0,
           onTap: () {
-            // Navigator.push(
-            //   context,
-            //   MaterialPageRoute(builder: (_) => const ChatDetailPage()),
-            // );
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ChatDetailPage()),
+            );
           },
         );
       },

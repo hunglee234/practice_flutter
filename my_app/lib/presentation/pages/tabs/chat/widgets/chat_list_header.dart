@@ -15,7 +15,7 @@ class ChatListHeader extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            'Messenger',
+            'Tin nhắn',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
 
@@ -33,7 +33,7 @@ class ChatListHeader extends StatelessWidget {
 
           /// Logo Facebook bên phải
           _IconButton(
-            icon: Icons.facebook,
+            icon: Icons.settings,
             onTap: () {
               // TODO: mở Facebook / profile
             },

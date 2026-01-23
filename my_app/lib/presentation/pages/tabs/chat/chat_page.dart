@@ -8,15 +8,18 @@ class ChatPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SafeArea(
-      top: true,
-      bottom: false,
-      child: Column(
-        children: [
-          ChatListHeader(),
-          ChatSearchBar(),
-          Expanded(child: ConversationList()),
-        ],
+    return Container(
+      color: Colors.white,
+      child: const SafeArea(
+        top: true,
+        bottom: false,
+        child: Column(
+          children: [
+            ChatListHeader(),
+            ChatSearchBar(),
+            Expanded(child: ConversationList()),
+          ],
+        ),
       ),
     );
   }

@@ -10,7 +10,7 @@ class ChatSearchBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: TextField(
         decoration: InputDecoration(
-          hintText: 'Search chats...',
+          hintText: 'Tìm kiếm ...',
           prefixIcon: Icon(Icons.search),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(20.0)),
         ),
