@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../widgets/bottom_nav.dart';
-import '../tabs/dashboard_page.dart';
-import '../tabs/chat_page.dart';
-import '../tabs/profile_page.dart';
+import '../tabs/dashboard/dashboard_page.dart';
+import '../tabs/chat/chat_page.dart';
+import '../tabs/profile/profile_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
