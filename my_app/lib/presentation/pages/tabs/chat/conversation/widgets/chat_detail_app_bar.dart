@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import '../models/chat_detail_args.dart';
 
 class ChatDetailAppBar extends StatelessWidget {
-  const ChatDetailAppBar({super.key});
+  final ChatDetailArgs args;
+
+  const ChatDetailAppBar({super.key, required this.args});
 
   @override
   Widget build(BuildContext context) {
@@ -18,12 +21,49 @@ class ChatDetailAppBar extends StatelessWidget {
             icon: const Icon(Icons.arrow_back),
             onPressed: () => Navigator.pop(context),
           ),
-          const CircleAvatar(radius: 18),
+          // const CircleAvatar(radius: 18),
+          /// Avatar + online
+          Stack(
+            children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundImage: args.avatarUrl != null
+                    ? NetworkImage(args.avatarUrl!)
+                    : null,
+                child: args.avatarUrl == null
+                    ? Text(
+                        args.name.characters.first.toUpperCase(),
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      )
+                    : null,
+              ),
+              Positioned(
+                right: 0,
+                bottom: 0,
+                child: Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: args.isOnline ? Colors.green : Colors.grey,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 1.5),
+                  ),
+                ),
+              ),
+            ],
+          ),
           const SizedBox(width: 8),
-          const Expanded(
+          // const Expanded(
+          //   child: Text(
+          //     'Nguyễn Văn A',
+          //     style: TextStyle(fontWeight: FontWeight.w600),
+          //   ),
+          // ),
+          Expanded(
             child: Text(
-              'Nguyễn Văn A',
-              style: TextStyle(fontWeight: FontWeight.w600),
+              args.name,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+              overflow: TextOverflow.ellipsis,
             ),
           ),
           IconButton(icon: const Icon(Icons.call), onPressed: () {}),

@@ -16,7 +16,10 @@ class ChatPage extends StatelessWidget {
         child: Column(
           children: [
             ChatListHeader(),
-            ChatSearchBar(),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: ChatSearchBar(),
+            ),
             Expanded(child: ConversationList()),
           ],
         ),
