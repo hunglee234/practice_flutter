@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/chat_detail_args.dart';
+import 'chat_settings_page.dart';
 
 class ChatDetailAppBar extends StatelessWidget {
   final ChatDetailArgs args;
@@ -25,18 +26,41 @@ class ChatDetailAppBar extends StatelessWidget {
           /// Avatar + online
           Stack(
             children: [
-              CircleAvatar(
-                radius: 18,
-                backgroundImage: args.avatarUrl != null
-                    ? NetworkImage(args.avatarUrl!)
-                    : null,
-                child: args.avatarUrl == null
-                    ? Text(
-                        args.name.characters.first.toUpperCase(),
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      )
-                    : null,
+              InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      fullscreenDialog: true, // iOS-style
+                      builder: (_) => const ChatSettingsPage(),
+                    ),
+                  );
+                },
+                child: CircleAvatar(
+                  radius: 18,
+                  backgroundImage: args.avatarUrl != null
+                      ? NetworkImage(args.avatarUrl!)
+                      : null,
+                  child: args.avatarUrl == null
+                      ? Text(
+                          args.name.characters.first.toUpperCase(),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        )
+                      : null,
+                ),
               ),
+              // CircleAvatar(
+              //   radius: 18,
+              //   backgroundImage: args.avatarUrl != null
+              //       ? NetworkImage(args.avatarUrl!)
+              //       : null,
+              //   child: args.avatarUrl == null
+              //       ? Text(
+              //           args.name.characters.first.toUpperCase(),
+              //           style: const TextStyle(fontWeight: FontWeight.bold),
+              //         )
+              //       : null,
+              // ),
               Positioned(
                 right: 0,
                 bottom: 0,
@@ -68,7 +92,7 @@ class ChatDetailAppBar extends StatelessWidget {
           ),
           IconButton(icon: const Icon(Icons.call), onPressed: () {}),
           IconButton(icon: const Icon(Icons.videocam), onPressed: () {}),
-          IconButton(icon: const Icon(Icons.info_outline), onPressed: () {}),
+          IconButton(icon: const Icon(Icons.menu), onPressed: () {}),
         ],
       ),
     );

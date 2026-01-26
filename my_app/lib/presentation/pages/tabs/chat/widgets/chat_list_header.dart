@@ -36,13 +36,7 @@ class ChatListHeader extends StatelessWidget {
 
           const SizedBox(width: 8),
 
-          /// Logo Facebook bên phải
-          _IconButton(
-            icon: Icons.settings,
-            onTap: () {
-              // TODO: mở Facebook / profile
-            },
-          ),
+          _IconButton(icon: Icons.settings, onTap: () {}),
         ],
       ),
     );

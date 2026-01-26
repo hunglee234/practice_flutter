@@ -54,7 +54,6 @@ class MessageList extends StatelessWidget {
             ],
           ),
         );
-        // return MessageBubble(message: msg);
       },
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'create_post_page.dart';
 
 class ProfilePostComposer extends StatefulWidget {
   const ProfilePostComposer({super.key});
@@ -43,9 +44,17 @@ class _ProfilePostComposerState extends State<ProfilePostComposer> {
               const SizedBox(width: 8),
               Expanded(
                 child: TextField(
+                  readOnly: true,
+                  showCursor: false,
                   controller: controller,
                   minLines: 1,
                   maxLines: 4,
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const CreatePostPage()),
+                    );
+                  },
                   decoration: InputDecoration(
                     hintText: 'Bạn đang nghĩ gì?',
                     filled: true,
