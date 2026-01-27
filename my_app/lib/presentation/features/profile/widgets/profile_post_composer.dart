@@ -34,7 +34,7 @@ class _ProfilePostComposerState extends State<ProfilePostComposer> {
       padding: const EdgeInsets.all(12),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
+        // border: Border(bottom: BorderSide(color: Color(0xFFE5E7EB))),
       ),
       child: Column(
         children: [
@@ -72,22 +72,22 @@ class _ProfilePostComposerState extends State<ProfilePostComposer> {
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: const [
-                  Icon(Icons.image, size: 20, color: Colors.green),
-                  SizedBox(width: 12),
-                  Icon(Icons.videocam, size: 20, color: Colors.red),
-                  SizedBox(width: 12),
-                  Icon(Icons.emoji_emotions, size: 20, color: Colors.orange),
-                ],
-              ),
-              ElevatedButton(onPressed: _submitPost, child: const Text('Đăng')),
-            ],
-          ),
+          // const SizedBox(height: 8),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     Row(
+          //       children: const [
+          //         Icon(Icons.image, size: 20, color: Colors.green),
+          //         SizedBox(width: 12),
+          //         Icon(Icons.videocam, size: 20, color: Colors.red),
+          //         SizedBox(width: 12),
+          //         Icon(Icons.emoji_emotions, size: 20, color: Colors.orange),
+          //       ],
+          //     ),
+          //     ElevatedButton(onPressed: _submitPost, child: const Text('Đăng')),
+          //   ],
+          // ),
         ],
       ),
     );
