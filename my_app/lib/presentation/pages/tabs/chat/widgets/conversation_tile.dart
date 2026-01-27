@@ -6,12 +6,17 @@ class ConversationTile extends StatelessWidget {
   final int unreadCount;
   final VoidCallback onTap;
 
+  final String? avatarUrl;
+  final bool isOnline;
+
   const ConversationTile({
     super.key,
     required this.name,
     required this.lastMessage,
     required this.unreadCount,
     required this.onTap,
+    this.avatarUrl,
+    this.isOnline = false,
   });
 
   @override
@@ -22,7 +27,8 @@ class ConversationTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(
           children: [
-            const CircleAvatar(radius: 24),
+            // const CircleAvatar(radius: 24),
+            _buildAvatar(),
             const SizedBox(width: 12),
 
             /// Nội dung
@@ -70,6 +76,42 @@ class ConversationTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildAvatar() {
+    return Stack(
+      children: [
+        CircleAvatar(
+          radius: 24,
+          backgroundColor: Colors.grey.shade300,
+          backgroundImage: avatarUrl != null ? NetworkImage(avatarUrl!) : null,
+          child: avatarUrl == null
+              ? Text(
+                  name.characters.first.toUpperCase(),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                )
+              : null,
+        ),
+
+        /// Chấm online
+        Positioned(
+          right: 0,
+          bottom: 0,
+          child: Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: isOnline ? Colors.green : Colors.grey,
+              shape: BoxShape.circle,
+              border: Border.all(color: Colors.white, width: 2),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

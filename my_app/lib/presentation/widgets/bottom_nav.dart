@@ -16,7 +16,10 @@ class BottomNav extends StatelessWidget {
       currentIndex: currentIndex,
       onTap: onChanged,
       items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.dashboard), label: 'Home'),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.dashboard),
+          label: 'Trang chủ',
+        ),
         BottomNavigationBarItem(icon: Icon(Icons.chat), label: 'Chat'),
         BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
       ],

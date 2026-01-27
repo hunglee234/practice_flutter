@@ -5,6 +5,8 @@ class ChatMessage {
   final String text;
   final bool isMe;
   final DateTime createdAt;
+  final String senderName;
+  final String? senderAvatarUrl;
   final MessageStatus status;
 
   ChatMessage({
@@ -12,6 +14,8 @@ class ChatMessage {
     required this.text,
     required this.isMe,
     required this.createdAt,
+    required this.senderName,
+    this.senderAvatarUrl,
     required this.status,
   });
 }

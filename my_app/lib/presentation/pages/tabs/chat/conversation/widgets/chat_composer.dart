@@ -11,6 +11,14 @@ class ChatComposer extends StatefulWidget {
 
 class _ChatComposerState extends State<ChatComposer> {
   final controller = TextEditingController();
+  final FocusNode focusNode = FocusNode();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    focusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +36,11 @@ class _ChatComposerState extends State<ChatComposer> {
           Expanded(
             child: TextField(
               controller: controller,
+              focusNode: focusNode,
+              onTap: () {
+                // đảm bảo tap là bật keyboard
+                FocusScope.of(context).requestFocus(focusNode);
+              },
               onChanged: (v) => chat.setTyping(v.isNotEmpty),
               decoration: const InputDecoration(
                 hintText: 'Aa',

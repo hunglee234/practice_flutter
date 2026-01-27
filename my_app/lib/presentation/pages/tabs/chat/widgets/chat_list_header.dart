@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'chat_search_page.dart';
 
 class ChatListHeader extends StatelessWidget {
   const ChatListHeader({super.key});
@@ -10,7 +11,7 @@ class ChatListHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
+        // border: Border(bottom: BorderSide(color: Colors.grey.shade200)),
       ),
       child: Row(
         children: [
@@ -26,18 +27,16 @@ class ChatListHeader extends StatelessWidget {
             icon: Icons.edit,
             onTap: () {
               // TODO: mở màn tạo cuộc chat mới
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ChatSearchPage()),
+              );
             },
           ),
 
           const SizedBox(width: 8),
 
-          /// Logo Facebook bên phải
-          _IconButton(
-            icon: Icons.settings,
-            onTap: () {
-              // TODO: mở Facebook / profile
-            },
-          ),
+          _IconButton(icon: Icons.settings, onTap: () {}),
         ],
       ),
     );
