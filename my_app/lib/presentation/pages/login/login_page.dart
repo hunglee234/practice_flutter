@@ -42,68 +42,114 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      // appBar: AppBar(title: const Text('Login Social Chat')),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Color(0xFF0084FF),
-                  ),
-                  child: const Icon(
-                    Icons.chat_bubble,
-                    color: Colors.white,
-                    size: 36,
-                  ),
-                ),
+                // Container(
+                //   width: 72,
+                //   height: 72,
+                //   decoration: const BoxDecoration(
+                //     shape: BoxShape.circle,
+                //     color: Color(0xFF0084FF),
+                //   ),
+                //   child: const Icon(
+                //     Icons.chat_bubble,
+                //     color: Colors.white,
+                //     size: 36,
+                //   ),
+                // ),
                 const SizedBox(height: 32),
 
-                const Text(
+                Text(
                   'Login',
-                  style: TextStyle(fontSize: 26, fontWeight: FontWeight.w600),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                 ),
 
-                const SizedBox(height: 32),
+                const SizedBox(height: 40),
                 TextField(
                   controller: _identifierCtrl,
-                  keyboardType: TextInputType.emailAddress,
+                  keyboardType: TextInputType.text,
                   decoration: InputDecoration(
-                    // labelText: 'Identifier (Email / SĐT)',
-                    filled: true,
-                    hintText: 'Email hoặc SĐT',
-                    fillColor: const Color(0xFFF2F3F5),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
+                    labelText: 'Email hoặc SĐT',
+                    hintText: 'Email / SĐT ...  ',
+                    prefixIcon: const Icon(
+                      Icons.person_outline,
+                      size: 20,
+                      color: Colors.grey,
                     ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
+                    labelStyle: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
                     ),
+                    hintStyle: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
+                    ),
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(color: Color(0xFFE0E0E0)),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Color(0xFF6C63FF),
+                        width: 2,
+                      ),
+                    ),
+                    // fillColor: const Color(0xFFF2F3F5),
+                    // contentPadding: const EdgeInsets.symmetric(
+                    //   horizontal: 16,
+                    //   vertical: 14,
+                    // ),
+                    // border: OutlineInputBorder(
+                    //   borderRadius: BorderRadius.circular(12),
+                    //   borderSide: BorderSide.none,
+                    // ),
+                    // filled: true,
                   ),
                 ),
 
-                const SizedBox(height: 12),
+                const SizedBox(height: 24),
                 TextField(
                   controller: _passwordCtrl,
                   obscureText: true,
                   decoration: InputDecoration(
+                    labelText: 'Password',
                     hintText: 'Password',
-                    fillColor: const Color(0xFFF2F3F5),
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 14,
+                    prefixIcon: const Icon(
+                      Icons.lock_outline,
+                      size: 20,
+                      color: Colors.grey,
                     ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
+                    labelStyle: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
                     ),
+                    hintStyle: const TextStyle(
+                      color: Colors.grey,
+                      fontSize: 14,
+                    ),
+                    enabledBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(color: Color(0xFFE0E0E0)),
+                    ),
+                    focusedBorder: const UnderlineInputBorder(
+                      borderSide: BorderSide(
+                        color: Color(0xFF6C63FF),
+                        width: 2,
+                      ),
+                    ),
+                    // fillColor: const Color(0xFFF2F3F5),
+                    // contentPadding: const EdgeInsets.symmetric(
+                    //   horizontal: 16,
+                    //   vertical: 14,
+                    // ),
+                    // border: OutlineInputBorder(
+                    //   borderRadius: BorderRadius.circular(12),
+                    //   borderSide: BorderSide.none,
+                    // ),
+                    // filled: true,
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -119,11 +165,14 @@ class _LoginPageState extends State<LoginPage> {
                 ),
                 const SizedBox(height: 20),
 
-                TextButton(
-                  onPressed: () {},
-                  child: const Text(
-                    'Forgot password?',
-                    style: TextStyle(color: Colors.black54),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () {},
+                    child: const Text(
+                      'Forgot password?',
+                      style: TextStyle(color: Colors.black54),
+                    ),
                   ),
                 ),
               ],
